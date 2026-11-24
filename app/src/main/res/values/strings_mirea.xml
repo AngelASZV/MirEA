@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Login -->
+    <string name="login_subtitulo">Primeros auxilios psicológicos para docentes</string>
+    <string name="login_correo">Correo institucional</string>
+    <string name="login_clave">Contraseña</string>
+    <string name="login_ingresar">Ingresar</string>
+    <string name="login_olvido">¿Olvidaste tu contraseña? Comunícate con la dirección de tu colegio.</string>
+    <string name="login_privacidad">Los casos se guardan con un código interno. La app no registra nombres ni DNI de estudiantes.</string>
+    <string name="login_error_vacio">Escribe tu correo y tu contraseña.</string>
+    <string name="login_error_credenciales">No pudimos iniciar sesión. Revisa tu correo, tu contraseña y tu conexión a internet.</string>
+
+    <!-- Menú -->
+    <string name="menu_titulo">¿Qué necesitas hacer?</string>
+    <string name="menu_evaluacion">Evaluación rápida</string>
+    <string name="menu_guia">Guía de primeros auxilios</string>
+    <string name="menu_directorio">Directorio de ayuda</string>
+    <string name="menu_capacitaciones">Capacitaciones breves</string>
+    <string name="menu_casos">Mis casos</string>
+    <string name="menu_emergencia">Ayuda urgente</string>
+    <string name="menu_emergencia_sub">Un estudiante está en peligro ahora</string>
+    <string name="menu_evaluacion_sub">Preguntas de Sí o No · unos minutos</string>
+    <string name="menu_cerrar_sesion">Cerrar sesión</string>
+
+    <!-- Evaluación -->
+    <string name="eval_progreso">Pregunta %1$d de %2$d</string>
+    <string name="eval_titulo">Evaluación rápida</string>
+    <string name="eval_salir_corto">Salir</string>
+    <string name="eval_si">Sí</string>
+    <string name="eval_no">No</string>
+    <string name="eval_atras">Pregunta anterior</string>
+    <string name="eval_salir">Salir de la evaluación</string>
+
+    <!-- Resultado -->
+    <string name="resultado_aviso">Esta orientación no es un diagnóstico. No reemplaza al psicólogo ni a los protocolos del colegio.</string>
+    <string name="resultado_que_hacer">Qué hacer</string>
+    <string name="resultado_llamar">Llamar a %1$s · %2$s</string>
+    <string name="resultado_mas_grave">Hay algo más grave</string>
+    <string name="resultado_menu">Volver al menú</string>
+    <string name="resultado_icono_alerta">Alerta</string>
+
+    <!-- Módulos pendientes -->
+    <string name="pendiente_texto">Este módulo está en construcción.</string>
+    <string name="pendiente_volver">Volver</string>
+</resources>

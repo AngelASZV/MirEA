@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="margen_pantalla">24dp</dimen>
+    <dimen name="separacion">16dp</dimen>
+    <!-- Alto mínimo de los botones: por encima de los 48dp que pide accesibilidad -->
+    <dimen name="alto_boton">56dp</dimen>
+    <dimen name="alto_respuesta">72dp</dimen>
+    <dimen name="radio_boton">28dp</dimen>
+    <dimen name="radio_tarjeta">16dp</dimen>
+</resources>

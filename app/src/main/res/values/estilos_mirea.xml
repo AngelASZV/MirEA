@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Botón principal: píldora de 56dp, texto de 16sp sin mayúsculas -->
+    <style name="MirEA.Boton" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/alto_boton</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">@dimen/radio_boton</item>
+    </style>
+
+    <!-- Botón secundario con borde -->
+    <style name="MirEA.Boton.Contorno" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/alto_boton</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">@dimen/radio_boton</item>
+        <item name="strokeColor">@color/mirea_primario</item>
+        <item name="strokeWidth">2dp</item>
+    </style>
+
+    <!-- Botón de texto (Salir, Cerrar sesión, Pregunta anterior) -->
+    <style name="MirEA.Boton.Texto" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Sí / No: mismo tamaño y mismo estilo, para no inducir la respuesta -->
+    <style name="MirEA.Boton.Respuesta" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/alto_respuesta</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/mirea_primario_oscuro</item>
+        <item name="backgroundTint">@color/mirea_blanco</item>
+        <item name="cornerRadius">@dimen/radio_tarjeta</item>
+        <item name="strokeColor">@color/mirea_primario</item>
+        <item name="strokeWidth">2dp</item>
+    </style>
+
+    <!-- Tarjetas del menú -->
+    <style name="MirEA.Tarjeta" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/mirea_tarjeta</item>
+        <item name="cardCornerRadius">@dimen/radio_tarjeta</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- Campos de texto: fondo blanco, borde gris, esquinas de 8dp -->
+    <style name="MirEA.Campo" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/mirea_blanco</item>
+        <item name="boxCornerRadiusTopStart">8dp</item>
+        <item name="boxCornerRadiusTopEnd">8dp</item>
+        <item name="boxCornerRadiusBottomStart">8dp</item>
+        <item name="boxCornerRadiusBottomEnd">8dp</item>
+        <item name="boxStrokeColor">@color/mirea_primario</item>
+    </style>
+</resources>

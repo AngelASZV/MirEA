@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta base de MirEA (la misma de las pantallas de referencia) -->
+    <color name="mirea_fondo">#FBFAF7</color>
+    <color name="mirea_texto">#14323B</color>              <!-- 13:1 sobre el fondo -->
+    <color name="mirea_texto_secundario">#3E5860</color>   <!-- 7:1 -->
+    <color name="mirea_primario">#17635B</color>           <!-- 7:1 con texto blanco -->
+    <color name="mirea_primario_oscuro">#0F3D38</color>
+    <color name="mirea_tarjeta">#EEEAE1</color>
+    <color name="mirea_borde">#6F7F84</color>
+    <color name="mirea_chip">#DCEEEA</color>
+    <color name="mirea_pista">#DAD5CA</color>
+    <color name="mirea_blanco">#FFFFFF</color>
+
+    <!-- Colores de nivel. Todos dan más de 4.5:1 con texto blanco. -->
+    <color name="nivel_emergencia">#7F0000</color>
+    <color name="nivel_rojo">#B3261E</color>
+    <color name="nivel_ambar">#8A5300</color>
+    <color name="nivel_verde">#1B6E3C</color>
+    <color name="nivel_neutro">#455A64</color>
+    <color name="texto_sobre_nivel">#FFFFFF</color>
+</resources>

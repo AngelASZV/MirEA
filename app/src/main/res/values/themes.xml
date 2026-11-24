@@ -1,0 +1,29 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema claro de MirEA. Reemplaza todo el contenido de tu res/values/themes.xml -->
+    <style name="Base.Theme.MirEA" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/mirea_primario</item>
+        <item name="colorOnPrimary">@color/mirea_blanco</item>
+        <item name="colorPrimaryContainer">@color/mirea_chip</item>
+        <item name="colorOnPrimaryContainer">@color/mirea_primario_oscuro</item>
+        <item name="colorSecondaryContainer">@color/mirea_tarjeta</item>
+        <item name="colorOnSecondaryContainer">@color/mirea_texto</item>
+        <item name="colorError">@color/nivel_rojo</item>
+
+        <item name="android:colorBackground">@color/mirea_fondo</item>
+        <item name="colorSurface">@color/mirea_fondo</item>
+        <item name="colorOnBackground">@color/mirea_texto</item>
+        <item name="colorOnSurface">@color/mirea_texto</item>
+        <item name="colorOnSurfaceVariant">@color/mirea_texto_secundario</item>
+        <item name="colorOutline">@color/mirea_borde</item>
+        <item name="android:textColorPrimary">@color/mirea_texto</item>
+        <item name="android:textColorSecondary">@color/mirea_texto_secundario</item>
+
+        <item name="android:statusBarColor">@color/mirea_fondo</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <!-- Todos los MaterialButton sin estilo propio usan la píldora de 56dp -->
+        <item name="materialButtonStyle">@style/MirEA.Boton</item>
+    </style>
+
+    <style name="Theme.MirEA" parent="Base.Theme.MirEA" />
+</resources>
