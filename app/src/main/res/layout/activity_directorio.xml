@@ -11,35 +11,25 @@
         android:id="@+id/barra"
         layout="@layout/barra_superior" />
 
-    <ScrollView
+    <!-- Filtros: se elige uno a la vez. Los chips se crean desde Kotlin. -->
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/grupoFiltros"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/margen_pantalla"
+        android:paddingTop="8dp"
+        android:paddingEnd="@dimen/margen_pantalla"
+        app:selectionRequired="true"
+        app:singleSelection="true" />
+
+    <!-- Lista de servicios con RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/listaServicios"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingStart="@dimen/margen_pantalla"
-            android:paddingTop="8dp"
-            android:paddingEnd="@dimen/margen_pantalla"
-            android:paddingBottom="@dimen/margen_pantalla">
-
-            <!-- Filtros: se elige uno a la vez. Los chips se crean desde Kotlin. -->
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/grupoFiltros"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:selectionRequired="true"
-                app:singleSelection="true" />
-
-            <!-- Aquí se agregan desde Kotlin las tarjetas de cada servicio -->
-            <LinearLayout
-                android:id="@+id/contenedorServicios"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:orientation="vertical" />
-        </LinearLayout>
-    </ScrollView>
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/margen_pantalla"
+        android:paddingEnd="@dimen/margen_pantalla"
+        android:paddingBottom="@dimen/margen_pantalla" />
 </LinearLayout>

@@ -1,22 +1,21 @@
 package com.example.mirea
 
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.mirea.adaptadores.CasosAdapter
 import com.example.mirea.databinding.ActivityCasosBinding
-import com.example.mirea.databinding.ItemCasoBinding
 import com.example.mirea.datos.CasosRepositorio
-import com.example.mirea.datos.Formato
 import com.example.mirea.model.Caso
 import com.example.mirea.model.Nivel
 
-/** Mis casos: resumen por nivel, aviso de reevaluación y lista de casos guardados en el celular. */
+/** Mis casos: resumen por nivel, aviso de reevaluación y lista de casos (RecyclerView). */
 class CasosActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityCasosBinding
+    private lateinit var adapter: CasosAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,6 +24,11 @@ class CasosActivity : AppCompatActivity() {
 
         binding.barra.tvTituloBarra.setText(R.string.casos_titulo)
         binding.barra.btnVolverBarra.setOnClickListener { finish() }
+
+        // RecyclerView: un LayoutManager (lista vertical) y un Adapter (cómo se dibuja cada caso).
+        adapter = CasosAdapter { caso -> abrirDetalle(caso) }
+        binding.listaCasos.layoutManager = LinearLayoutManager(this)
+        binding.listaCasos.adapter = adapter
 
         binding.btnNueva.setOnClickListener {
             startActivity(Intent(this, EvaluacionActivity::class.java))
@@ -38,8 +42,6 @@ class CasosActivity : AppCompatActivity() {
     }
 
     private fun mostrar(casos: List<Caso>) {
-        val ahora = System.currentTimeMillis()
-
         // Resumen por nivel. Emergencia se cuenta junto con Rojo.
         binding.tvTotalRojo.text = casos.count {
             it.resultado.nivel == Nivel.ROJO || it.resultado.nivel == Nivel.EMERGENCIA
@@ -47,54 +49,18 @@ class CasosActivity : AppCompatActivity() {
         binding.tvTotalAmbar.text = casos.count { it.resultado.nivel == Nivel.AMBAR }.toString()
         binding.tvTotalVerde.text = casos.count { it.resultado.nivel == Nivel.VERDE }.toString()
 
-        val pendientes = casos.count { it.porReevaluar(ahora) }
+        val pendientes = casos.count { it.porReevaluar(System.currentTimeMillis()) }
         binding.avisoReevaluar.visibility = if (pendientes > 0) View.VISIBLE else View.GONE
         binding.tvReevaluar.text = getString(R.string.casos_por_reevaluar, pendientes)
 
         binding.tvVacio.visibility = if (casos.isEmpty()) View.VISIBLE else View.GONE
-
-        binding.contenedorCasos.removeAllViews()
-        casos.forEach { binding.contenedorCasos.addView(tarjeta(it)) }
+        adapter.actualizar(casos)
     }
 
-    /** Tarjeta de un caso: título, etiqueta del nivel (color + texto) y resumen. Al tocarla abre el detalle. */
-    private fun tarjeta(caso: Caso): View {
-        val item = ItemCasoBinding.inflate(layoutInflater, binding.contenedorCasos, false)
-        item.tvCodigo.text = caso.titulo
-        item.tvEtiqueta.text = nombreDeNivel(caso.resultado.nivel)
-        item.tvEtiqueta.backgroundTintList =
-            ColorStateList.valueOf(ContextCompat.getColor(this, colorDeNivel(caso.resultado.nivel)))
-        item.tvResumen.text = resumen(caso)
-
-        item.root.setOnClickListener {
-            startActivity(
-                Intent(this, CasoDetalleActivity::class.java)
-                    .putExtra(CasoDetalleActivity.EXTRA_ID, caso.id)
-            )
-        }
-        return item.root
-    }
-
-    /**
-     * Ejemplos:
-     * "Violencia en casa · 12 nov · 1 de 4 pasos cumplidos"
-     * "3 señales · 4 nov · Reevaluar el 18 nov · Antes: Ámbar"
-     */
-    private fun resumen(caso: Caso): String {
-        val partes = mutableListOf(caso.motivo, Formato.fecha(caso.fecha))
-
-        val reevaluar = caso.fechaReevaluar
-        if (reevaluar != null) {
-            partes += getString(R.string.casos_reevaluar_el, Formato.fecha(reevaluar))
-        } else {
-            partes += getString(R.string.casos_pasos, caso.pasosCumplidos, caso.totalPasos)
-        }
-
-        // Si se reevaluó, muestra el nivel de la evaluación anterior para ver el cambio.
-        val anterior = caso.historial.lastOrNull()
-        if (anterior != null) {
-            partes += getString(R.string.casos_antes, nombreDeNivel(anterior.nivel))
-        }
-        return partes.joinToString(" · ")
+    private fun abrirDetalle(caso: Caso) {
+        startActivity(
+            Intent(this, CasoDetalleActivity::class.java)
+                .putExtra(CasoDetalleActivity.EXTRA_ID, caso.id)
+        )
     }
 }

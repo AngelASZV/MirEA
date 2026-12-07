@@ -1,18 +1,19 @@
 package com.example.mirea
 
 import android.os.Bundle
-import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.mirea.adaptadores.ServiciosAdapter
 import com.example.mirea.databinding.ActivityDirectorioBinding
-import com.example.mirea.databinding.ItemServicioBinding
 import com.example.mirea.model.Categoria
 import com.example.mirea.model.Directorio
 import com.google.android.material.chip.Chip
 
-/** Directorio de ayuda: líneas y servicios, con filtro por tipo y botón para llamar. */
+/** Directorio de ayuda: líneas y servicios (RecyclerView), con filtro por tipo y botón para llamar. */
 class DirectorioActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityDirectorioBinding
+    private lateinit var adapter: ServiciosAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,6 +22,14 @@ class DirectorioActivity : AppCompatActivity() {
 
         binding.barra.tvTituloBarra.setText(R.string.directorio_titulo)
         binding.barra.btnVolverBarra.setOnClickListener { finish() }
+
+        // RecyclerView: lista vertical; el Adapter recibe qué hacer al llamar o abrir una web.
+        adapter = ServiciosAdapter(
+            alLlamar = { telefono -> marcar(telefono) },
+            alAbrir = { url -> abrirWeb(url) }
+        )
+        binding.listaServicios.layoutManager = LinearLayoutManager(this)
+        binding.listaServicios.adapter = adapter
 
         // Un chip por filtro: "Todos" (categoría null) y uno por cada categoría.
         agregarFiltro(getString(R.string.directorio_todos), null, marcado = true)
@@ -37,29 +46,8 @@ class DirectorioActivity : AppCompatActivity() {
         binding.grupoFiltros.addView(chip)
     }
 
-    /** Vuelve a llenar la lista con los servicios de la categoría elegida. */
+    /** Muestra los servicios de la categoría elegida (null = todos). */
     private fun mostrar(categoria: Categoria?) {
-        binding.contenedorServicios.removeAllViews()
-
-        Directorio.filtrar(categoria).forEach { servicio ->
-            val item = ItemServicioBinding.inflate(layoutInflater, binding.contenedorServicios, false)
-            item.tvNombre.text = servicio.nombre
-            item.tvDetalle.text = servicio.detalle
-
-            when {
-                servicio.telefono != null -> {
-                    item.btnAccion.setText(R.string.directorio_llamar)
-                    item.btnAccion.contentDescription = getString(R.string.directorio_llamar_a, servicio.nombre)
-                    item.btnAccion.setOnClickListener { marcar(servicio.telefono) }
-                }
-                servicio.web != null -> {
-                    item.btnAccion.setText(R.string.directorio_abrir)
-                    item.btnAccion.contentDescription = getString(R.string.directorio_abrir_a, servicio.nombre)
-                    item.btnAccion.setOnClickListener { abrirWeb(servicio.web) }
-                }
-                else -> item.btnAccion.visibility = View.GONE
-            }
-            binding.contenedorServicios.addView(item.root)
-        }
+        adapter.actualizar(Directorio.filtrar(categoria))
     }
 }
