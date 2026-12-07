@@ -272,13 +272,29 @@
                         android:src="@drawable/ic_carpeta"
                         app:tint="@color/mirea_primario" />
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_gravity="bottom"
-                        android:text="@string/menu_casos"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/menu_casos"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <!-- "N por reevaluar": se llena desde Kotlin, solo si hay alguno -->
+                        <TextView
+                            android:id="@+id/tvCasosPendientes"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/mirea_texto_secundario"
+                            android:textSize="14sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
                 </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>

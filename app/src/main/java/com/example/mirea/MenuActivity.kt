@@ -2,8 +2,10 @@ package com.example.mirea
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import com.example.mirea.databinding.ActivityMenuBinding
+import com.example.mirea.datos.CasosRepositorio
 import com.google.firebase.auth.FirebaseAuth
 
 // Menú principal: un botón por módulo
@@ -44,5 +46,14 @@ class MenuActivity : AppCompatActivity() {
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
         }
+    }
+
+    /** Se ejecuta cada vez que el menú vuelve a mostrarse: actualiza el aviso de "Mis casos". */
+    override fun onResume() {
+        super.onResume()
+        val ahora = System.currentTimeMillis()
+        val pendientes = CasosRepositorio(this).todos().count { it.porReevaluar(ahora) }
+        binding.tvCasosPendientes.visibility = if (pendientes > 0) View.VISIBLE else View.GONE
+        binding.tvCasosPendientes.text = getString(R.string.menu_casos_pendientes, pendientes)
     }
 }

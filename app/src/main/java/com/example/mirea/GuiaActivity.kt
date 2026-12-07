@@ -1,21 +1,25 @@
 package com.example.mirea
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.example.mirea.databinding.ActivityPendienteBinding
+import com.example.mirea.databinding.ActivityGuiaBinding
 
-/**
- * Módulo pendiente: Guía de primeros auxilios psicológicos.
- * Quien se encargue de este módulo crea su propio layout y reemplaza este contenido.
- */
+/** Guía de primeros auxilios psicológicos: Observar, Escuchar y Conectar (OMS). Contenido fijo en el XML. */
 class GuiaActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityGuiaBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val binding = ActivityPendienteBinding.inflate(layoutInflater)
+        binding = ActivityGuiaBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.tvTitulo.text = "Guía de primeros auxilios psicológicos"
-        binding.btnVolver.setOnClickListener { finish() }
+        binding.barra.tvTituloBarra.setText(R.string.guia_titulo)
+        binding.barra.btnVolverBarra.setOnClickListener { finish() }
+
+        binding.btnDirectorio.setOnClickListener {
+            startActivity(Intent(this, DirectorioActivity::class.java))
+        }
     }
 }

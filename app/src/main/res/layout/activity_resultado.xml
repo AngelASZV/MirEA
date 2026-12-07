@@ -104,19 +104,28 @@
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="@color/mirea_texto_secundario" />
 
+            <!-- Guardar caso: no aparece cuando no hay señales -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGuardar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/guardar_caso" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnMasGrave"
                 style="@style/MirEA.Boton.Contorno"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="12dp"
                 android:text="@string/resultado_mas_grave" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnMenu"
+                style="@style/MirEA.Boton.Texto"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
                 android:text="@string/resultado_menu" />
         </LinearLayout>
     </LinearLayout>

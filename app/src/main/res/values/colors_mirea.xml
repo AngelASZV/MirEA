@@ -11,6 +11,13 @@
     <color name="mirea_chip">#DCEEEA</color>
     <color name="mirea_pista">#DAD5CA</color>
     <color name="mirea_blanco">#FFFFFF</color>
+    <color name="mirea_texto_suave">#24484F</color>
+
+    <!-- Pasos cumplidos en "Mis casos" -->
+    <color name="paso_hecho">#E3F1E7</color>
+    <color name="paso_hecho_texto">#124A28</color>
+    <!-- Recuadro "Evita" de la guía -->
+    <color name="evitar_texto">#7A1A14</color>
 
     <!-- Colores de nivel. Todos dan más de 4.5:1 con texto blanco. -->
     <color name="nivel_emergencia">#7F0000</color>

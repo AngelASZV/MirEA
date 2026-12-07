@@ -35,6 +35,7 @@ class EvaluacionActivity : AppCompatActivity() {
         binding.btnSi.setOnClickListener { responder(true) }
         binding.btnNo.setOnClickListener { responder(false) }
         binding.btnAtras.setOnClickListener { retroceder() }
+        binding.btnSalir.setOnClickListener { finish() }
 
         mostrarPregunta()
     }
@@ -95,9 +96,14 @@ class EvaluacionActivity : AppCompatActivity() {
     private fun terminar() {
         val intent = Intent(this, ResultadoActivity::class.java)
         intent.putStringArrayListExtra(ResultadoActivity.EXTRA_SI, respuestasSi)
+        // Si es una reevaluación desde "Mis casos", pasa el id del caso para actualizarlo.
+        intent.putExtra(ResultadoActivity.EXTRA_CASO_ID, casoId())
         startActivity(intent)
         finish()
     }
+
+    /** Id del caso que se está reevaluando, o SIN_CASO si es una evaluación nueva. */
+    private fun casoId(): Long = intent.getLongExtra(ResultadoActivity.EXTRA_CASO_ID, ResultadoActivity.SIN_CASO)
 
     companion object {
         private const val ESTADO_INDICE = "indice"

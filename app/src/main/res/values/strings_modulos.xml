@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="volver">Volver</string>
+
+    <!-- Guía -->
+    <string name="guia_titulo">Guía de primeros auxilios</string>
+    <string name="guia_intro">Tres pasos para acompañar a un estudiante. No es terapia: es escuchar y conectar con ayuda.</string>
+    <string name="guia_observar_titulo">1. Observar</string>
+    <string name="guia_observar_texto">Verifica que el lugar sea seguro y si hay algo urgente que atender. Fíjate en cómo está el estudiante: si llora, tiembla, está muy callado o agitado.</string>
+    <string name="guia_escuchar_titulo">2. Escuchar</string>
+    <string name="guia_escuchar_texto">Ve a un espacio privado. Habla con voz serena y deja que cuente a su ritmo, sin presionarlo.</string>
+    <string name="guia_escuchar_frase">“Ahora te escucho. ¿Qué te preocupa?”</string>
+    <string name="guia_conectar_titulo">3. Conectar</string>
+    <string name="guia_conectar_texto">Acuerda los siguientes pasos, involucra a un adulto de confianza y deriva al servicio adecuado.</string>
+    <string name="guia_evita_titulo">Evita</string>
+    <string name="guia_evita_texto">Interrumpir, interrogar, minimizar lo que siente o prometer que guardarás el secreto.</string>
+    <string name="guia_ver_directorio">Ver directorio de ayuda</string>
+
+    <!-- Directorio -->
+    <string name="directorio_titulo">Directorio de ayuda</string>
+    <string name="directorio_todos">Todos</string>
+    <string name="directorio_llamar">Llamar</string>
+    <string name="directorio_abrir">Abrir</string>
+    <string name="directorio_llamar_a">Llamar a %1$s</string>
+    <string name="directorio_abrir_a">Abrir la página de %1$s</string>
+
+    <!-- Capacitaciones -->
+    <string name="capacitaciones_titulo">Capacitaciones breves</string>
+    <string name="capacitaciones_intro">Lecturas de 2 o 3 minutos. Toca un tema para abrirlo.</string>
+    <string name="capacitaciones_minutos">%1$d min</string>
+    <string name="estado_abierto">abierto</string>
+    <string name="estado_cerrado">cerrado</string>
+
+    <!-- Autocuidado -->
+    <string name="autocuidado_titulo_guardado">El caso quedó guardado. Hiciste lo que correspondía.</string>
+    <string name="autocuidado_titulo">Cuida de ti también.</string>
+    <string name="autocuidado_texto">Atender una situación así desgasta. Antes de seguir, tómate un momento para ti.</string>
+    <string name="autocuidado_paso1">•  Respira lento y profundo durante un minuto.</string>
+    <string name="autocuidado_paso2">•  Conversa con un colega de confianza, sin dar datos del estudiante.</string>
+    <string name="autocuidado_paso3">•  Si lo necesitas, la Línea 113 también es para ti.</string>
+    <string name="autocuidado_llamar">Llamar a la Línea 113 Salud</string>
+    <string name="autocuidado_inicio">Volver al inicio</string>
+
+    <!-- Guardar caso -->
+    <string name="guardar_caso">Guardar caso</string>
+    <string name="guardar_titulo">Guardar caso</string>
+    <string name="guardar_codigo">Código interno del estudiante</string>
+    <string name="guardar_codigo_ayuda">Por ejemplo: EST-0147. No escribas nombres ni DNI.</string>
+    <string name="guardar_aula">Grado y sección (opcional)</string>
+    <string name="guardar_error_codigo">Escribe un código para identificar el caso.</string>
+    <string name="guardar_cancelar">Cancelar</string>
+    <string name="guardar_ok">Caso guardado</string>
+    <string name="actualizar_caso">Actualizar caso</string>
+
+    <!-- Mis casos -->
+    <string name="casos_titulo">Mis casos</string>
+    <string name="casos_vacio">Aún no guardaste casos. Al terminar una evaluación, toca \"Guardar caso\".</string>
+    <string name="casos_por_reevaluar">%1$d por reevaluar esta semana</string>
+    <string name="casos_rojo">Rojo</string>
+    <string name="casos_ambar">Ámbar</string>
+    <string name="casos_verde">Verde</string>
+    <string name="casos_nueva">Nueva evaluación</string>
+    <string name="casos_pasos">%1$d de %2$d pasos cumplidos</string>
+    <string name="casos_reevaluar_el">Reevaluar el %1$s</string>
+    <string name="casos_antes">Antes: %1$s</string>
+    <string name="menu_casos_pendientes">%1$d por reevaluar</string>
+
+    <!-- Detalle del caso -->
+    <string name="detalle_evaluado_el">Evaluado el %1$s</string>
+    <string name="detalle_historial">Historial</string>
+    <string name="detalle_actual">%1$s (actual)</string>
+    <string name="detalle_pasos">Pasos</string>
+    <string name="detalle_pasos_ayuda">Marca cada paso al cumplirlo. Se guarda la hora.</string>
+    <string name="detalle_reevaluar">Volver a evaluar</string>
+    <string name="detalle_eliminar">Eliminar caso</string>
+    <string name="detalle_eliminar_pregunta">¿Eliminar este caso?</string>
+    <string name="detalle_eliminar_texto">Se borrará del celular y no se puede recuperar.</string>
+    <string name="detalle_eliminar_ok">Eliminar</string>
+</resources>
