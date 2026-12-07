@@ -28,6 +28,7 @@
         <activity android:name=".GuiaActivity" />
         <activity android:name=".DirectorioActivity" />
         <activity android:name=".CapacitacionesActivity" />
+        <activity android:name=".CapacitacionDetalleActivity" />
         <activity android:name=".CasosActivity" />
         <activity android:name=".CasoDetalleActivity" />
         <activity android:name=".AutocuidadoActivity" />

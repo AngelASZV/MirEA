@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mirea_fondo"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- La flecha ← cierra esta pantalla y vuelve a la lista de temas -->
+    <include
+        android:id="@+id/barra"
+        layout="@layout/barra_superior" />
+
+    <!-- ViewPager2: un tema por página; se pasa de una a otra deslizando el dedo -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/paginas"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Navegación con botones, para quien no puede o no sabe deslizar (accesibilidad) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAnterior"
+            style="@style/MirEA.Boton.Texto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/capacitacion_anterior" />
+
+        <!-- "Tema 2 de 6": TalkBack lo lee cada vez que cambia de página -->
+        <TextView
+            android:id="@+id/tvIndicador"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center"
+            android:textColor="@color/mirea_texto_secundario"
+            android:textSize="14sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSiguiente"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/capacitacion_siguiente" />
+    </LinearLayout>
+</LinearLayout>

@@ -28,8 +28,10 @@
     <string name="capacitaciones_titulo">Capacitaciones breves</string>
     <string name="capacitaciones_intro">Lecturas de 2 o 3 minutos. Toca un tema para abrirlo.</string>
     <string name="capacitaciones_minutos">%1$d min</string>
-    <string name="estado_abierto">abierto</string>
-    <string name="estado_cerrado">cerrado</string>
+    <string name="capacitacion_indicador">Tema %1$d de %2$d</string>
+    <string name="capacitacion_anterior">Anterior</string>
+    <string name="capacitacion_siguiente">Siguiente</string>
+    <string name="capacitacion_terminar">Terminar</string>
 
     <!-- Autocuidado -->
     <string name="autocuidado_titulo_guardado">El caso quedó guardado. Hiciste lo que correspondía.</string>

@@ -1,14 +1,13 @@
 package com.example.mirea
 
+import android.content.Intent
 import android.os.Bundle
-import android.view.View
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
 import com.example.mirea.databinding.ActivityCapacitacionesBinding
 import com.example.mirea.databinding.ItemCapacitacionBinding
 import com.example.mirea.model.Capacitaciones
 
-/** Capacitaciones breves: temas que se abren y cierran al tocarlos. */
+/** Capacitaciones breves: lista de temas. Al tocar uno se abre en su propia pantalla. */
 class CapacitacionesActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityCapacitacionesBinding
@@ -21,24 +20,21 @@ class CapacitacionesActivity : AppCompatActivity() {
         binding.barra.tvTituloBarra.setText(R.string.capacitaciones_titulo)
         binding.barra.btnVolverBarra.setOnClickListener { finish() }
 
-        Capacitaciones.lista.forEach { tema ->
+        // Son 6 temas fijos: basta con agregarlos uno por uno (no hace falta RecyclerView).
+        Capacitaciones.lista.forEachIndexed { posicion, tema ->
             val item = ItemCapacitacionBinding.inflate(layoutInflater, binding.contenedorTemas, false)
             item.tvTema.text = tema.titulo
             item.tvMinutos.text = getString(R.string.capacitaciones_minutos, tema.minutos)
-            item.tvContenido.text = tema.puntos.joinToString("\n\n") { "•  $it" }
-            ViewCompat.setStateDescription(item.cabecera, getString(R.string.estado_cerrado))
-
-            item.cabecera.setOnClickListener {
-                val abrir = item.tvContenido.visibility != View.VISIBLE
-                item.tvContenido.visibility = if (abrir) View.VISIBLE else View.GONE
-                item.ivFlecha.rotation = if (abrir) 270f else 90f
-                // TalkBack anuncia si el tema quedó abierto o cerrado.
-                ViewCompat.setStateDescription(
-                    item.cabecera,
-                    getString(if (abrir) R.string.estado_abierto else R.string.estado_cerrado)
-                )
-            }
+            item.root.setOnClickListener { abrir(posicion) }
             binding.contenedorTemas.addView(item.root)
         }
+    }
+
+    /** Abre la pantalla de temas empezando en el que se tocó. */
+    private fun abrir(posicion: Int) {
+        startActivity(
+            Intent(this, CapacitacionDetalleActivity::class.java)
+                .putExtra(CapacitacionDetalleActivity.EXTRA_POSICION, posicion)
+        )
     }
 }
